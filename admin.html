@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شحن ستور | لوحة الأدمن</title>
+  <style>
+    :root{
+      --bg:#07101f;
+      --panel:#10182b;
+      --panel2:#141d35;
+      --line:rgba(255,255,255,.08);
+      --text:#f5f7ff;
+      --muted:#a8b2cf;
+      --blue:#2563eb;
+      --purple:#8b5cf6;
+      --green:#22c55e;
+      --red:#ef4444;
+      --gold:#fbbf24;
+      --shadow:0 20px 60px rgba(0,0,0,.42);
+      --r:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Tahoma,Arial,sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(139,92,246,.18), transparent 28%),
+        radial-gradient(circle at top left, rgba(37,99,235,.16), transparent 24%),
+        linear-gradient(180deg,#05070d 0%, #09111a 100%);
+      color:var(--text);
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1280px, calc(100% - 24px)); margin:auto}
+    .topbar{
+      position:sticky; top:0; z-index:1000;
+      background:rgba(6,10,18,.75);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:14px 0; flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:46px; height:46px; border-radius:14px;
+      background:linear-gradient(135deg,var(--blue),var(--purple));
+      display:grid; place-items:center; font-weight:700;
+      box-shadow:0 0 24px rgba(139,92,246,.35);
+    }
+    .brand h1{margin:0;font-size:1.05rem}
+    .brand p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+    .pill{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#dce4ff}
+    .layout{display:grid;grid-template-columns:270px 1fr;gap:16px;padding:16px 0 22px}
+    .sidebar,.card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid var(--line); box-shadow:var(--shadow)}
+    .sidebar{border-radius:var(--r);padding:16px;position:sticky;top:86px;height:calc(100vh - 110px)}
+    .menu a{
+      display:block;padding:13px 14px;border-radius:14px;color:var(--muted);
+      margin-bottom:8px;transition:.2s
+    }
+    .menu a:hover,.menu a.active{background:rgba(255,255,255,.06);color:#fff}
+    .content{display:grid;gap:16px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{border-radius:var(--r);padding:18px}
+    .stat b{display:block;font-size:1.6rem;margin-top:8px}
+    .stat span{color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1.4fr .6fr;gap:16px}
+    .table{
+      width:100%; border-collapse:collapse; overflow:hidden; border-radius:18px; background:rgba(255,255,255,.03);
+    }
+    .table th,.table td{padding:14px 12px;text-align:right;border-bottom:1px solid var(--line);font-size:.95rem}
+    .table th{color:#dbe3ff;background:rgba(255,255,255,.04)}
+    .status{padding:7px 10px;border-radius:999px;font-size:.82rem;font-weight:700;display:inline-block}
+    .pending{background:rgba(251,191,36,.12);color:#ffe08d;border:1px solid rgba(251,191,36,.18)}
+    .approved{background:rgba(34,197,94,.12);color:#bffad6;border:1px solid rgba(34,197,94,.18)}
+    .rejected{background:rgba(239,68,68,.12);color:#ffd2db;border:1px solid rgba(239,68,68,.18)}
+    .btn{
+      border:none;cursor:pointer;padding:10px 12px;border-radius:12px;font-weight:700;color:#fff
+    }
+    .ok{background:linear-gradient(135deg,var(--green),#16a34a)}
+    .no{background:linear-gradient(135deg,var(--red),#b91c1c)}
+    .secondary{background:rgba(255,255,255,.08)}
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    input,select,textarea{
+      width:100%;border-radius:14px;padding:13px 14px;border:1px solid var(--line);
+      background:#0a1020;color:#fff;outline:none
+    }
+    textarea{min-height:120px;resize:vertical}
+    .list{display:grid;gap:10px}
+    .item{padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+    .sub{color:var(--muted);line-height:1.8}
+    .section{display:none}
+    .section.active{display:block}
+    @media (max-width:1100px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{position:static;height:auto}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .grid2{grid-template-columns:1fr}
+    }
+    @media (max-width:700px){
+      .stats{grid-template-columns:1fr}
+      .table{display:block;overflow:auto}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">ش</div>
+        <div>
+          <h1>شحن ستور</h1>
+          <p>لوحة تحكم الإدارة</p>
+        </div>
+      </div>
+      <div class="pill">الأدمن: Admin</div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar">
+      <div class="menu">
+        <a href="#" class="active" onclick="show('dash', this)">لوحة التحكم</a>
+        <a href="#" onclick="show('orders', this)">الطلبات</a>
+        <a href="#" onclick="show('games', this)">الألعاب والباقات</a>
+        <a href="#" onclick="show('offers', this)">العروض</a>
+        <a href="#" onclick="show('users', this)">المستخدمون</a>
+        <a href="#" onclick="show('security', this)">الأمان</a>
+      </div>
+    </aside>
+
+    <div class="content">
+      <section id="dash" class="section active">
+        <div class="stats">
+          <div class="card stat"><span>إجمالي الطلبات</span><b>1,245</b></div>
+          <div class="card stat"><span>طلبات اليوم</span><b>98</b></div>
+          <div class="card stat"><span>طلبات ناجحة</span><b>1,104</b></div>
+          <div class="card stat"><span>الإيراد</span><b>456,000 دج</b></div>
+        </div>
+      </section>
+
+      <section id="orders" class="section">
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-top:0">الطلبات المباشرة</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>اللعبة</th>
+                  <th>الحالة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#1001</td>
+                  <td>0512345678</td>
+                  <td>فري فاير</td>
+                  <td><span class="status pending">بانتظار التحقق</span></td>
+                  <td>
+                    <button class="btn ok">قبول</button>
+                    <button class="btn no">رفض</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#1002</td>
+                  <td>0566543210</td>
+                  <td>ببجي</td>
+                  <td><span class="status approved">مقبول</span></td>
+                  <td>
+                    <button class="btn secondary">تفاصيل</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#1003</td>
+                  <td>0555001122</td>
+                  <td>فيفا</td>
+                  <td><span class="status rejected">مرفوض</span></td>
+                  <td>
+                    <button class="btn secondary">سجل</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">إشعارات</h3>
+            <div class="list">
+              <div class="item"><b>طلب جديد</b><div class="sub">وصل طلب شحن جديد من مستخدم.</div></div>
+              <div class="item"><b>نجاح تحقق</b><div class="sub">تم قبول كود دفع بنجاح.</div></div>
+              <div class="item"><b>تنبيه أمان</b><div class="sub">محاولة تكرار كود تم حظرها.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="section">
+        <div class="card">
+          <h3 style="margin-top:0">إدارة الألعاب والباقات</h3>
+          <div class="grid2">
+            <div>
+              <div class="field">abel>اسم اللعبة</label><input type="text" placeholder="فري فاير"></div>
+              <div class="field">abel>الباقة</label><input type="text" placeholder="100 جوهرة"></div>
+              <div class="field">abel>السعر</label><input type="text" placeholder="1500 دج"></div>
+              <button class="btn ok">حفظ الباقة</button>
+            </div>
+            <div>
+              <div class="item"><b>فري فاير</b><div class="sub">100 جوهرة - 1,500 دج</div></div>
+              <div class="item"><b>ببجي موبايل</b><div class="sub">60 UC - 1,200 دج</div></div>
+              <div class="item"><b>فيفا</b><div class="sub">1000 كوين - 2,000 دج</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="offers" class="section">
+        <div class="card">
+          <h3 style="margin-top:0">العروض والتخفيضات</h3>
+          <div class="field">abel>عنوان العرض</label><input type="text" placeholder="خصم 10% على فري فاير"></div>
+          <div class="field">abel>تفاصيل العرض</label><textarea placeholder="اكتب تفاصيل العرض هنا"></textarea></div>
+          <button class="btn ok">نشر العرض</button>
+        </div>
+      </section>
+
+      <section id="users" class="section">
+        <div class="card">
+          <h3 style="margin-top:0">إدارة المستخدمين</h3>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>المستخدم</th>
+                <th>الهاتف</th>
+                <th>الطلبات</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>user_01</td><td>0555123456</td><td>7</td><td><span class="status approved">نشط</span></td>
+              </tr>
+              <tr>
+                <td>user_02</td><td>0555988776</td><td>2</td><td><span class="status rejected">محظور</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="security" class="section">
+        <div class="card">
+          <h3 style="margin-top:0">الأمان والتحكم</h3>
+          <p class="sub">مطلوب ربط هذه اللوحة بخادم حقيقي مع تسجيل دخول آمن، صلاحيات RBAC، وحماية عبر HTTPS و2FA عند الحاجة. التحديث المباشر يتم عبر Socket.IO أو WebSockets لتظهر الطلبات فورًا [web:42][web:44][web:45][web:47][web:50].</p>
+          <div class="list">
+            <div class="item"><b>كلمة مرور قوية</b><div class="sub">لمنع الدخول غير المصرح به.</div></div>
+            <div class="item"><b>صلاحيات حسب الدور</b><div class="sub">Admin / Support / Manager.</div></div>
+            <div class="item"><b>جلسة آمنة</b><div class="sub">Timeout + إعادة تحقق للعمليات الحساسة.</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function show(id, el){
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+      </html>
